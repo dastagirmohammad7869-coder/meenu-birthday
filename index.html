@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Meenu💕</title>
+<style>
+body {
+  margin:0;
+  background:black;
+  color:white;
+  text-align:center;
+  font-family:Arial;
+  overflow:hidden;
+}
+#countdown {
+  font-size:100px;
+  margin-top:200px;
+}
+#message {
+  font-size:50px;
+  display:none;
+  animation: glow 1s infinite alternate;
+}
+@keyframes glow {
+  from { text-shadow:0 0 10px pink; }
+  to { text-shadow:0 0 30px red; }
+}
+canvas {
+  position:fixed;
+  top:0;
+  left:0;
+}
+</style>
+</head>
+<body>
+
+<div id="countdown">3</div>
+<div id="message">Happiest Birthday Meenu💕 🎂🎉</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+let count=3;
+let cd=document.getElementById("countdown");
+let msg=document.getElementById("message");
+
+let interval=setInterval(()=>{
+  count--;
+  if(count>0){
+    cd.innerHTML=count;
+  }else{
+    clearInterval(interval);
+    cd.style.display="none";
+    msg.style.display="block";
+    startFireworks();
+  }
+},1000);
+
+let canvas=document.getElementById("fireworks");
+let ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function startFireworks(){
+  setInterval(()=>{
+    let x=Math.random()*canvas.width;
+    let y=Math.random()*canvas.height;
+    for(let i=0;i<50;i++){
+      ctx.fillStyle="hsl("+Math.random()*360+",100%,50%)";
+      ctx.beginPath();
+      ctx.arc(x+Math.random()*100-50,y+Math.random()*100-50,3,0,Math.PI*2);
+      ctx.fill();
+    }
+  },500);
+}
+</script>
+
+</body>
+</html>
